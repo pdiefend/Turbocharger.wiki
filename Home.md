@@ -15,7 +15,7 @@ The Turbocharger Arduino motor driver is a motor driver designed to amplify the 
 * 32-bit reconfigurable quadrature encoder counters
 * SPI enabled to reduce microcontroller utilization
 
-## Designed for Arduino Uni
+## Designed for Arduino Uno
 
 * All communications are designed for 5V. A 3.3V board may be used if the pins are 5V tolerant. MISO (digital pin 12) is a 5V output from the encoder counters and will damage a 3.3V board.
 
