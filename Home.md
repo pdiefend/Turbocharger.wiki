@@ -31,4 +31,4 @@ Finally, check all connectors for potential shorts before applying power.
 
 # Using Turbocharger
 
-Move to pin connections to Arduino to learn where everything is connected.
+Move to [Pin Connections](https://github.com/pdiefend/Turbocharger/wiki/Pin-Connections) to Arduino to learn where everything is connected.
