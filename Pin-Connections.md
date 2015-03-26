@@ -46,3 +46,7 @@ The TWI has been made available for users who need the I2C communication protoco
 ## A0 and A1
 
 A0 and A1 have been made available in servo-standard pin-outs. These pins were placed for easy addition of potentiometer feedback in case encoders are not needed or for easier use input. Additionally, these pins can be used for hobby servos, buttons, limit switches, or other low-pin count needs.
+
+# Jumper Configuration
+
+At assembly the board is configured such that both current sense channels are connected to their respective pins and the Vin Enable Jumper is opened. If you application requires more pins than were made available in the auxiliary headers (UART, SPI, TWI, A1, A0), you can cut the trace on the bottom of the board between the solder jumper pads to disable one or both current sense channels for an additional two analog input enabled pins. If your motor power supply is between 7-12V, the Vin Enable jumper can be closed by bridging the solder pads and powering the Arduino from the motor power supply. <b>Ensure this jumper is cleared before applying >12V to the motor Vin</b> otherwise the Arduino’s power regulator will fail.
