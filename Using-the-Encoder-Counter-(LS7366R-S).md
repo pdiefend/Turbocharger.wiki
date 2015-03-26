@@ -1,4 +1,4 @@
-This user guide will help describe the usage of the LS/CSI LS7366R-S Quadrature Encoder Counter library developed for Arduino. This library creates an object that makes interfacing with the encoder counter easier allowing for interface through simple functions rather than through bare-metal SPI programming.
+This user guide will help describe the usage of the LS/CSI [LS7366R-S Library](https://github.com/pdiefend/Turbocharger/tree/master/code/Libraries/LS7366R) developed for Arduino. This library creates an object that makes interfacing with the encoder counter easier allowing for interface through simple functions rather than through bare-metal SPI programming.
 
 #Constructors
 
@@ -119,25 +119,37 @@ Interrupts will cause the LFLAG pin to pull its output low signaling an interrup
 
 #Functions
 
+## readEncoder
+
     unsigned long readEncoder()
 
 Reads the encoder’s current count and returns the result as an unsigned long
+
+## clearEncoder
 
     void clearEncoder()
 
 Resets the Encoder’s current count to 0
 
+## enableEncoder
+
     void enableEncoder()
 
 Pulls the counter’s count enable pin high to resume counting after being paused or after power up
+
+## disableEncoder
 
     void disableEncoder()
 
 Pulls the counter’s count enable pin low to pause counting
 
+## writeDTR
+
     void writeDTR(unsigned long <value to write>)
 
  Writes the parameter value to the DTR register for use with the Compare Interrupt, Range Limit counting, Mod-N counting, and presetting the counter register on index pulse
+
+## readSTR
 
     byte readSTR()
 
@@ -152,7 +164,7 @@ Reads then clears the status register and returns the status register as the ret
 |Count Enabled|0: count disabled,   1: count enabled|CEN_MASK|
 |Power Loss Indicator|1: if status has not been cleared since last power up|PLS_MASK|
 |Count Direction|0: count down,   1: count up|UD_MASK|
-|Sign Bit|Mostly Unknown at this time|S_MASK|
+|Sign Bit|Not what you think, Mostly Unknown at this time|S_MASK|
 
 Keep in mind that multiple bits can be set at once. The above bits masks can be used as follows:
 
@@ -162,10 +174,15 @@ Keep in mind that multiple bits can be set at once. The above bits masks can be 
 
 An interrupt that was triggered by the LS7366R can be cleared through reading the status register. If multiple interrupts are enabled ensure you check all applicable bits as many may have triggered before you read the register. <b>Do not call this function in an ISR.</b>
 
+## readOTR
+
     unsigned long readOTR()
 
 Coming soon
 
+## setCounter
+
     void setCounter(unsigned long)
 
 Coming soon
+
