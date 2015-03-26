@@ -28,3 +28,7 @@ Before Making Connections
 
 3. If the Motor voltage is greater than 12V, make sure the Vin_enable jumper is cleared to prevent damage to the Arduino.
 Finally, check all connectors for potential shorts before applying power.
+
+# Using Turbocharger
+
+Move to pin connections to Arduino to learn where everything is connected.
